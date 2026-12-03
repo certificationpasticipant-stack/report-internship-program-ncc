@@ -197,7 +197,6 @@ $("profilDone").addEventListener("click", function () {
   try { localStorage.setItem("profilOk", profilOk ? "1" : "0"); } catch (e) {}
   renderProfil();
 });
-$("back").addEventListener("click", function () { current = null; renderForms(); $("s2").scrollIntoView({ behavior: "smooth", block: "start" }); });
 
 $("reset").addEventListener("click", function () { if (current) { progress[current] = 0; saveProgress(); renderForms(); } });
 
