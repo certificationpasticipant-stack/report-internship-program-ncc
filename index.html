@@ -71,136 +71,26 @@ main{padding-top:8px}
 </div>
 </header>
 <main>
-
-<section class="step active" id="s1">
-  <div class="num" id="n1">1</div>
-  <h2>Isi profil</h2>
-  <p>Wajib diisi sekali di awal sebelum lanjut ke langkah berikutnya.</p>
-  <div class="row">
-    <a class="btn" id="profilLink" href="#" target="_blank" rel="noopener">Buka form profil</a>
-    <button class="btn ghost" id="profilDone" type="button">Saya sudah isi profil</button>
-  </div>
-  <div class="hint" id="profilNote"></div>
-</section>
-
-<section class="step locked" id="s2">
-  <div class="num" id="n2">2</div>
-  <h2>Program</h2>
-  <p id="s2p">Selesaikan langkah 1 untuk membuka pilihan program.</p>
-  <div class="progs" id="progs"></div>
-</section>
-
-<section class="step locked" id="s3" hidden>
-  <div class="num" id="n3">3</div>
-  <h2 id="s3h">Form</h2>
-  <p>Isi form secara berurutan. Langkah berikutnya terbuka setelah langkah sebelumnya selesai.</p>
-  <div class="forms" id="forms"></div>
-  <div class="hint" id="doneNote"></div>
-  <div class="row" style="margin-top:16px"><button class="btn ghost" id="reset" type="button">Reset progres</button></div>
-</section>
+<section class="step active" id="programSection"><div class="num">1</div><h2>Program</h2><p id="programHint">Pilih program aja.</p><div class="progs" id="programChoices"></div></section>
+<section class="step" id="branchSection" hidden><div class="num">2</div><h2>Program NCC</h2><p>Pilih cabang kegiatan yang ingin dibuka.</p><div class="progs" id="branchChoices"></div></section>
+<section class="step" id="dailySection" hidden><div class="num">3</div><h2>NCC – Daily</h2><p>Ikuti tiga tahapan berikut secara berurutan.</p><div class="forms" id="dailyForms"></div><div class="row" style="margin-top:16px"><button class="btn ghost" id="resetDaily" type="button">Reset progres Daily</button></div></section>
+<section class="step" id="finalSection" hidden><div class="num">3</div><h2>NCC – Tugas Akhir</h2><p>Buka tautan pengumpulan tugas akhir melalui tombol berikut.</p><div class="row"><a class="btn" id="finalLink" href="#" target="_blank" rel="noopener">Buka Form Tugas Akhir</a></div><div class="hint" id="finalHint"></div></section>
 </main>
 <footer class="foot">Dana Purna Investama</footer>
 
 <script>
-/* ====== GANTI LINK FORM DI SINI ======
-   Isi tiap "" dengan link form (Google Form, Typeform, dll).
-   Yang masih kosong akan tampil abu-abu "Link belum diisi". */
-var LINKS = {
-  profil: "",
-  NCC: { absensi: "", lhk: "", tugas: "", kendala: "" }
-};
-var PROGRAMS = [
-  { id: "NCC", color: "var(--ncc)" }
-];
-var FORMS = [
-  { key: "absensi", title: "Absensi", desc: "Catat kehadiran kamu" },
-  { key: "lhk", title: "LHK (Laporan Harian Kinerja)", desc: "Laporkan kinerja harian kamu" },
-  { key: "tugas", title: "Tugas akhir", desc: "Kumpulkan tugas akhir" },
-  { key: "kendala", title: "Kendala dan keluhan", desc: "Sampaikan kendala selama magang" }
-];
-
-var $ = function (id) { return document.getElementById(id); };
-var profilOk = false, current = null;
-var progress = {};
-try { profilOk = localStorage.getItem("profilOk") === "1"; } catch (e) {}
-try { progress = JSON.parse(localStorage.getItem("progress") || "{}") || {}; } catch (e) { progress = {}; }
-function saveProgress() { try { localStorage.setItem("progress", JSON.stringify(progress)); } catch (e) {} }
-
-function setLink(a, url) {
-  if (url) { a.href = url; a.classList.remove("empty"); }
-  else { a.removeAttribute("href"); a.classList.add("empty"); }
-}
-
-function renderProfil() {
-  var a = $("profilLink");
-  if (LINKS.profil) { a.href = LINKS.profil; } else { a.removeAttribute("href"); a.style.opacity = ".55"; a.textContent = "Link profil belum diisi"; }
-  var s1 = $("s1"), s2 = $("s2");
-  s1.classList.toggle("done", profilOk);
-  s1.classList.toggle("active", !profilOk);
-  $("n1").textContent = profilOk ? "✓" : "1";
-  $("profilDone").textContent = profilOk ? "Profil sudah terisi" : "Saya sudah isi profil";
-  $("profilNote").textContent = profilOk ? "" : "Setelah mengisi form, tekan tombol “Saya sudah isi profil”.";
-  s2.classList.toggle("locked", !profilOk);
-  s2.classList.toggle("active", profilOk);
-  $("s2p").textContent = profilOk ? "Pilih program tempat kamu magang." : "Selesaikan langkah 1 untuk membuka pilihan program.";
-  document.querySelectorAll(".prog").forEach(function (b) { b.disabled = !profilOk || b.dataset.soon === "1"; });
-  if (!profilOk) { current = null; renderForms(); }
-}
-
-function renderProgs() {
-  var box = $("progs");
-  box.innerHTML = "";
-  PROGRAMS.forEach(function (p) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "prog"; b.style.setProperty("--c", p.color);
-    b.setAttribute("aria-pressed", "false"); b.dataset.id = p.id;
-    b.innerHTML = p.id + "<small>" + (p.soon ? "Segera hadir" : "Buka form") + "</small>"; if (p.soon) { b.dataset.soon = "1"; }
-    b.addEventListener("click", function () { if (profilOk && !p.soon) { current = p.id; renderForms(); $("s3").scrollIntoView({ behavior: "smooth", block: "start" }); } });
-    box.appendChild(b);
-  });
-}
-
-function renderForms() {
-  var s3 = $("s3");
-  document.querySelectorAll(".prog").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === current)); });
-  if (!current) { s3.hidden = true; return; }
-  var prog = PROGRAMS.filter(function (p) { return p.id === current; })[0];
-  s3.hidden = false; s3.classList.add("active"); s3.classList.remove("locked");
-  $("s3h").textContent = "Form program " + current;
-  var box = $("forms"); box.innerHTML = "";
-  var cur = current, done = progress[cur] || 0;
-  FORMS.forEach(function (f, i) {
-    var state = i < done ? "done" : (i === done ? "active" : "locked");
-    var url = LINKS[cur][f.key];
-    var d = document.createElement("div");
-    d.className = "form " + state; d.style.setProperty("--c", prog.color);
-    var sub = state === "locked" ? "Selesaikan langkah " + i + " dulu" : f.desc;
-    d.innerHTML = '<div class="badge">' + (state === "done" ? "✓" : (i + 1)) + '</div><div><b>' + f.title + '</b><span>' + sub + '</span></div><div class="acts"></div>';
-    var acts = d.querySelector(".acts");
-    if (state === "done") { acts.innerHTML = '<span class="stat">Selesai</span>'; }
-    if (state === "active") {
-      var a = document.createElement("a");
-      a.className = "btn sm"; a.target = "_blank"; a.rel = "noopener";
-      if (url) { a.href = url; a.textContent = "Buka form"; } else { a.textContent = "Link belum diisi"; a.style.opacity = ".55"; }
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "btn sm ghost"; b.textContent = "Sudah isi";
-      b.addEventListener("click", function () { progress[cur] = i + 1; saveProgress(); renderForms(); });
-      acts.appendChild(a); acts.appendChild(b);
-    }
-    box.appendChild(d);
-  });
-  $("doneNote").textContent = done >= FORMS.length ? "Semua langkah program " + cur + " sudah selesai. Terima kasih!" : "";
-}
-
-$("profilDone").addEventListener("click", function () {
-  profilOk = !profilOk;
-  try { localStorage.setItem("profilOk", profilOk ? "1" : "0"); } catch (e) {}
-  renderProfil();
-});
-
-$("reset").addEventListener("click", function () { if (current) { progress[current] = 0; saveProgress(); renderForms(); } });
-
-renderProgs(); renderProfil(); renderForms();
+/* Isi tautan form di bawah ini saat sudah tersedia. */
+var LINKS={NCC:{absensi:"",lhk:"",kendala:"",tugasAkhir:""}};
+var dailySteps=[{key:"absensi",title:"Absensi",desc:"Catat kehadiran kamu"},{key:"lhk",title:"LHK",desc:"Isi Laporan Harian Kinerja"},{key:"kendala",title:"Kendala & Keluhan",desc:"Sampaikan kendala atau keluhan selama program"}];
+var progress=0;try{progress=Number(localStorage.getItem("nccDailyProgress")||0);}catch(e){}
+var $=function(id){return document.getElementById(id);};
+function showSection(id){["branchSection","dailySection","finalSection"].forEach(function(key){$(key).hidden=key!==id;});$(id).scrollIntoView({behavior:"smooth",block:"start"});}
+function makeChoice(title,desc,click){var b=document.createElement("button");b.type="button";b.className="prog";b.innerHTML=title+"<small>"+desc+"</small>";b.addEventListener("click",click);return b;}
+$("programChoices").appendChild(makeChoice("NCC","Buka program NCC",function(){showSection("branchSection");}));
+$("branchChoices").appendChild(makeChoice("Daily","Absensi, LHK, Kendala & Keluhan",function(){showSection("dailySection");renderDaily();}));
+$("branchChoices").appendChild(makeChoice("Tugas Akhir","Buka tautan tugas akhir",function(){var link=LINKS.NCC.tugasAkhir,a=$("finalLink"),hint=$("finalHint");if(link){a.href=link;a.style.opacity="1";hint.textContent="";}else{a.removeAttribute("href");a.style.opacity=".55";hint.textContent="Link tugas akhir belum diisi.";}showSection("finalSection");}));
+function renderDaily(){var box=$("dailyForms");box.innerHTML="";dailySteps.forEach(function(step,i){var state=i<progress?"done":(i===progress?"active":"locked"),d=document.createElement("div");d.className="form "+state;var desc=state==="locked"?"Selesaikan langkah sebelumnya dulu":step.desc;d.innerHTML='<div class="badge">'+(state==="done"?"✓":(i+1))+'</div><div><b>'+step.title+'</b><span>'+desc+'</span></div><div class="acts"></div>';var acts=d.querySelector(".acts"),url=LINKS.NCC[step.key];if(state==="done"){acts.innerHTML='<span class="stat">Selesai</span>';}if(state==="active"){var a=document.createElement("a");a.className="btn sm";a.target="_blank";a.rel="noopener";if(url){a.href=url;a.textContent="Buka form";}else{a.textContent="Link belum diisi";a.style.opacity=".55";}var b=document.createElement("button");b.type="button";b.className="btn sm ghost";b.textContent="Sudah isi";b.addEventListener("click",function(){progress=i+1;try{localStorage.setItem("nccDailyProgress",String(progress));}catch(e){}renderDaily();});acts.appendChild(a);acts.appendChild(b);}box.appendChild(d);});if(progress>=dailySteps.length){var note=document.createElement("div");note.className="hint";note.textContent="Semua tahapan Daily sudah selesai. Terima kasih!";box.appendChild(note);}}
+$("resetDaily").addEventListener("click",function(){progress=0;try{localStorage.setItem("nccDailyProgress","0");}catch(e){}renderDaily();});
 </script>
 </body>
 </html>
