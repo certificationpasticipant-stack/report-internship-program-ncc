@@ -24,7 +24,7 @@ h2{font-size:21px;margin:0;color:var(--navy2)}.sub{font-size:13px;color:var(--mu
 .back{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 13px;border-radius:9px;font:600 13px inherit;font-family:inherit;cursor:pointer}
 .task-list{display:grid;gap:10px}.task{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink)}
 .task-copy{min-width:0;flex:1}.task-copy strong{display:block;font-size:14px}.task-copy small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-.task-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.task-action{font-size:13px;font-weight:700;color:var(--orange);white-space:nowrap;text-decoration:none}.task-action.locked{color:#8994a8}.task-action.done{color:#21865a}.task-button{border:0;border-radius:8px;background:var(--orange);color:#fff;padding:9px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px rgba(245,130,32,.22)}.task-button:disabled{background:#d8deea;color:#77839a;cursor:not-allowed}.task.completed{border-color:#b8dfca;background:#f7fcf9}.task.locked-row{background:#fafbfd;opacity:.78}.progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}.progress-line{font-size:12px;color:var(--muted);margin:0}.reset-progress{border:1px solid #f0b37e;background:#fff7ef;color:#a94f0a;border-radius:8px;padding:7px 10px;font:600 12px inherit;font-family:inherit;cursor:pointer}.reset-progress:hover{background:#ffeddc}.reset-help{font-size:11px;color:var(--muted);margin:-4px 0 10px;line-height:1.45}
+.task-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.task-action{font-size:13px;font-weight:700;color:var(--orange);white-space:nowrap;text-decoration:none}.task-action.locked{color:#8994a8}.task-action.done{color:#21865a}.task-button{border:0;border-radius:8px;background:var(--orange);color:#fff;padding:9px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px rgba(245,130,32,.22)}.task-button:disabled{background:#d8deea;color:#77839a;cursor:not-allowed}.task.completed{border-color:#b8dfca;background:#f7fcf9}.task.locked-row{background:#fafbfd;opacity:.78}.learning-progress{background:#fff;border:1px solid #dbe4f0;border-radius:12px;padding:17px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(20,45,80,.04)}.learning-progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.learning-progress-title{font-size:17px;font-weight:800;color:#202833;margin:0 0 4px}.learning-progress-stage{font-size:13px;color:#344054;margin:0}.learning-progress-status{display:inline-flex;align-items:center;border-radius:20px;padding:8px 13px;background:#fff3dc;color:#9a6100;font-size:12px;font-weight:800}.learning-progress-status.finished{background:#e8f7ee;color:#187747}.learning-progress-track{height:9px;border-radius:20px;background:#e9eef7;overflow:hidden;margin-top:14px}.learning-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#174d8b,#347fbd);border-radius:20px;transition:width .25s ease}.progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}.progress-line{font-size:12px;color:var(--muted);margin:0}.reset-progress{border:1px solid #f0b37e;background:#fff7ef;color:#a94f0a;border-radius:8px;padding:7px 10px;font:600 12px inherit;font-family:inherit;cursor:pointer}.reset-progress:hover{background:#ffeddc}.reset-help{font-size:11px;color:var(--muted);margin:-4px 0 10px;line-height:1.45}.template-guide{background:#fff8f1;border:1px solid #f5d2b2;border-left:5px solid var(--orange);border-radius:12px;padding:21px 24px;margin:26px 0 18px}.template-guide strong{display:block;color:var(--navy);font-size:14px;margin-bottom:6px}.template-guide p{font-size:12px;color:var(--muted);margin:0 0 8px}.template-guide ol{margin:0;padding-left:19px;color:var(--muted);font-size:12px}.template-guide li{padding:2px 0}.template-link{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:9px 13px;border-radius:8px}.template-link:hover{background:var(--navy2)}
 .note{font-size:12px;color:var(--muted);margin:15px 0 0}.footer{text-align:center;color:#d7e2f1;background:#082653;border-top:4px solid var(--orange);font-size:12px;padding:20px}
 @media(max-width:560px){.brand-logos{gap:10px;margin-bottom:17px}.dpi-logo{width:125px;height:49px}.hero{padding:42px 20px 58px}.panel{padding:20px 16px}.program-grid{grid-template-columns:1fr}.program{min-height:90px}.task{padding:13px;gap:10px}.task-action{font-size:12px}}
 </style></head>
@@ -38,7 +38,7 @@ h2{font-size:21px;margin:0;color:var(--navy2)}.sub{font-size:13px;color:var(--mu
 <button class="program" type="button" data-program="NCO"><strong>NCO</strong><span>New Comer Office Support</span><b class="arrow">›</b></button>
 <button class="program" type="button" data-program="BUDDY"><strong>BUDDY</strong><span>Program Buddy</span><b class="arrow">›</b></button>
 </div>
-<section class="details" id="details" hidden><div class="detail-top"><h3 id="detailTitle">NCC</h3><button class="back" id="backButton" type="button">← Kembali</button></div><div class="task-list" id="taskList"></div><p class="note" id="deadlineNote"></p></section>
+<section class="details" id="details" hidden><div class="detail-top"><h3 id="detailTitle">NCC</h3><button class="back" id="backButton" type="button">← Kembali</button></div><div class="task-list" id="taskList"></div><div class="template-guide" id="templateGuide" hidden><strong>Panduan Menyiapkan File PPT Evaluasi</strong><p>Sebelum mengisi evaluasi bulanan, siapkan laporan dalam bentuk PowerPoint dengan mengikuti panduan berikut:</p><ol><li>Buka template melalui tombol <b>Buka Template PPT</b>.</li><li>Pada Google Slides, pilih <b>File → Make a copy</b> untuk membuat salinan yang dapat diedit.</li><li>Edit salinan sesuai kegiatan, hasil pekerjaan, dan dokumentasi selama periode pelaporan.</li><li>Setelah selesai, pilih <b>File → Download → Microsoft PowerPoint (.pptx)</b>.</li><li>Kembali ke formulir evaluasi bulanan, lengkapi data, lalu unggah file PPT yang telah diunduh.</li></ol><a class="template-link" href="https://docs.google.com/presentation/d/1Cf0UH0vM3fNHJg7fzbwScWkToiWsg0ph/edit?usp=sharing&amp;ouid=100286566124791862061&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Buka Template PPT ↗</a></div><p class="note" id="deadlineNote"></p></section>
 </section></main><footer class="footer">Dana Purna Investama · Program Internship</footer>
 <script>
 /* Masukkan URL Google Form pada FORM_LINKS. Progress tersimpan di browser/perangkat yang digunakan. */
@@ -52,18 +52,33 @@ const programNames={NCC:"NCC – New Comer Cleaner",NCT:"NCT – New Comer Techn
 const commonTasks=[
  {key:"absensi",title:"Absensi",description:"Isi formulir absensi terlebih dahulu."},
  {key:"lhk",title:"LHK (Laporan Harian Kegiatan)",description:"Isi laporan kegiatan harian setelah absensi selesai."},
- {key:"evaluasi",title:"Upload Evaluasi Bulanan",description:"Dikirim sebelum tanggal 20 setiap bulan."}
+ {key:"evaluasi",title:"Evaluasi Bulanan",description:"Lengkapi formulir evaluasi dan unggah file PPT laporan. Dikirim sebelum tanggal 20 setiap bulan."}
 ];
 const buddyTasks=[{key:"evaluasi",title:"Penilaian Evaluasi Bulanan",description:"Dikirim sebelum tanggal 19 setiap bulan."}];
-const details=document.getElementById("details"),taskList=document.getElementById("taskList"),detailTitle=document.getElementById("detailTitle"),deadlineNote=document.getElementById("deadlineNote");
+const details=document.getElementById("details"),taskList=document.getElementById("taskList"),detailTitle=document.getElementById("detailTitle"),deadlineNote=document.getElementById("deadlineNote"),templateGuide=document.getElementById("templateGuide");
 let activeProgram="";
 function progressKey(code){return "dpi_internship_progress_"+code;}
 function getProgress(code){try{return JSON.parse(localStorage.getItem(progressKey(code))||"[]");}catch(e){return [];}}
 function saveProgress(code,done){localStorage.setItem(progressKey(code),JSON.stringify(done));}
 function renderTasks(){
  const tasks=activeProgram==="BUDDY"?buddyTasks:commonTasks;
- const done=getProgress(activeProgram);
+ const savedDone=getProgress(activeProgram);
+ const done=savedDone.filter(key=>(activeProgram==="BUDDY"?buddyTasks:commonTasks).some(task=>task.key===key));
+ templateGuide.hidden=activeProgram==="BUDDY";
  taskList.innerHTML="";
+ const progressCard=document.createElement("section");progressCard.className="learning-progress";
+ const currentStage=done.length>=tasks.length?tasks.length:done.length+1;
+ const percent=Math.round((done.length/tasks.length)*100);
+ const progressTop=document.createElement("div");progressTop.className="learning-progress-top";
+ const progressInfo=document.createElement("div");
+ const progressTitle=document.createElement("h3");progressTitle.className="learning-progress-title";progressTitle.textContent="Progres Pengisian";
+ const progressStage=document.createElement("p");progressStage.className="learning-progress-stage";progressStage.textContent=`Tahap ${currentStage} dari ${tasks.length}`;
+ progressInfo.append(progressTitle,progressStage);
+ const progressStatus=document.createElement("span");progressStatus.className="learning-progress-status"+(done.length>=tasks.length?" finished":"");progressStatus.textContent=done.length>=tasks.length?"Selesai ✓":"Sedang berjalan";
+ progressTop.append(progressInfo,progressStatus);
+ const progressTrack=document.createElement("div");progressTrack.className="learning-progress-track";
+ const progressFill=document.createElement("div");progressFill.className="learning-progress-fill";progressFill.style.width=percent+"%";
+ progressTrack.appendChild(progressFill);progressCard.append(progressTop,progressTrack);taskList.appendChild(progressCard);
  const progressHead=document.createElement("div");progressHead.className="progress-head";
  const progress=document.createElement("p");progress.className="progress-line";
  progress.textContent=`Progres pengisian: ${done.length} dari ${tasks.length} tahap selesai.`;
@@ -104,7 +119,7 @@ function renderTasks(){
 }
 function openProgram(code){
  activeProgram=code;detailTitle.textContent=programNames[code];renderTasks();
- deadlineNote.textContent=code==="BUDDY"?"Kirim penilaian evaluasi bulanan sebelum tanggal 19 setiap bulan.":"Upload evaluasi bulanan dikirim sebelum tanggal 20 setiap bulan.";
+ deadlineNote.textContent=code==="BUDDY"?"Kirim penilaian evaluasi bulanan sebelum tanggal 19 setiap bulan.":"Selesaikan dan unggah evaluasi bulanan sebelum tanggal 20 setiap bulan. Pastikan file PPT laporan sudah disiapkan terlebih dahulu.";
  details.hidden=false;details.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 document.querySelectorAll("[data-program]").forEach(button=>button.addEventListener("click",()=>openProgram(button.dataset.program)));
